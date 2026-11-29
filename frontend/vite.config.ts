@@ -39,7 +39,7 @@ export default defineConfig(({ command, mode }): UserConfig => {
 				output: {
 					codeSplitting: {
 						groups: [
-							{ name: "react", test: /node_modeules\/(react|react-dom)\// },
+							{ name: "react", test: /node_modules\/(react|react-dom)\// },
 						],
 					},
 				},
