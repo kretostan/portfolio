@@ -1,12 +1,12 @@
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react-swc";
-import { defineConfig, loadEnv } from "vite";
+import { defineConfig, loadEnv, type UserConfig } from "vite";
 import { ViteImageOptimizer } from "vite-plugin-image-optimizer";
 import ViteSitemap from "vite-plugin-sitemap";
 import reactsvgr from "vite-plugin-svgr";
 
 // https://vite.dev/config/
-export default defineConfig(({ command, mode }) => {
+export default defineConfig(({ command, mode }): UserConfig => {
 	const env = loadEnv(mode, process.cwd());
 
 	if (command === "serve" && !env.VITE_API_URL)
@@ -35,10 +35,12 @@ export default defineConfig(({ command, mode }) => {
 		},
 		build: {
 			sourcemap: true,
-			rollupOptions: {
+			rolldownOptions: {
 				output: {
-					manualChunks: {
-						react: ["react", "react-dom"],
+					codeSplitting: {
+						groups: [
+							{ name: "react", test: /node_modules\/(react|react-dom)\// },
+						],
 					},
 				},
 			},
