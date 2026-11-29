@@ -16,7 +16,6 @@ pnpm install
 
 ## Environment variables
 
-
 Create `.env.development` or `.env` (for production) file in root directory:
 
 ```
