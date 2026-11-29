@@ -71,10 +71,6 @@ jobs:
         run: pnpm --filter ${{ matrix.project }} build
 
   build-and-push:
-    if: >-
-      github.event_name == 'push' &&
-      github.ref == 'refs/heads/main'
-
     name: Build & Push Docker Images
     runs-on: ubuntu-latest
     needs: [lint, compile]
@@ -145,10 +141,14 @@ jobs:
           skip-setup-trivy: true
 
       - name: Push ${{ matrix.app }} image
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           docker push ghcr.io/${{ github.repository }}/${{ matrix.app }}:${{ github.sha }}
 
   smoke-test:
+    if: >-
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/main'
     name: Smoke test
     runs-on: ubuntu-latest
     needs: [build-and-push]

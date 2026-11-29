@@ -16,7 +16,6 @@
 		"preview": "vite preview"
 	},
 	"dependencies": {
-		"@biomejs/biome": "2.5.14",
 		"@tailwindcss/vite": "^4.1.18",
 		"axios": "^1.13.5",
 		"bcryptjs": "^3.0.3",
